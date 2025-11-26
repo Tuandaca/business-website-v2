@@ -60,12 +60,13 @@ export default function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {contactInfo.map((info, index) => {
             const Icon = info.icon
+            const delayValue = String(index * 100)
             return (
               <div
                 key={index}
                 className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl text-center hover:shadow-lg transition-all duration-300 hover:scale-105 transform border border-gray-200 hover:border-blue-300 group"
                 data-aos="fade-up"
-                data-aos-delay={`${index * 100}`}
+                data-aos-delay={delayValue}
               >
                 <div className="inline-block p-4 bg-blue-100 rounded-lg mb-4 group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300">
                   <Icon className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors duration-300" />

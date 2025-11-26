@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
                   key={index}
                   className="flex items-start gap-4 p-4 rounded-lg hover:bg-blue-50 transition-all duration-300 group"
                   data-aos="slide-left"
-                  data-aos-delay={`${index * 50}`}
+                  data-aos-delay={String(index * 50)}
                 >
                   <div className="flex-shrink-0 mt-1">
                     <div className="flex items-center justify-center h-6 w-6 rounded-full bg-blue-600 text-white group-hover:scale-110 transform transition-all duration-300 shadow-sm">

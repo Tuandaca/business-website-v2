@@ -1,39 +1,35 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import Header from "@/components/header"
-import Hero from "@/components/hero"
-import About from "@/components/about"
-import Services from "@/components/services"
-import WhyChooseUs from "@/components/why-choose-us"
+import HeroKeyboard from "@/components/hero-keyboard"
+import FeaturedModels from "@/components/featured-models"
+import SwitchTypes from "@/components/switch-types"
+import WhyChoose from "@/components/why-choose"
 import Testimonials from "@/components/testimonials"
-import Contact from "@/components/contact"
+import Collections from "@/components/collections"
 import Footer from "@/components/footer"
 
 export default function Home() {
-  const [aosInitialized, setAosInitialized] = useState(false)
-
   useEffect(() => {
-    // Dynamically import and initialize AOS
-    import("aos").then((AOS) => {
-      AOS.init({
-        duration: 1000,
+    if (typeof window !== "undefined" && (window as any).AOS) {
+      ;(window as any).AOS.init({
+        duration: 800,
         once: true,
         easing: "ease-in-out",
       })
-      setAosInitialized(true)
-    })
+    }
   }, [])
 
   return (
-    <main className="w-full">
+    <main className="w-full overflow-hidden">
       <Header />
-      <Hero />
-      <About />
-      <Services />
-      <WhyChooseUs />
+      <HeroKeyboard />
+      <FeaturedModels />
+      <SwitchTypes />
+      <WhyChoose />
+      <Collections />
       <Testimonials />
-      <Contact />
       <Footer />
     </main>
   )

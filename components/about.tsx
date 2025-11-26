@@ -27,7 +27,7 @@ export default function About() {
               key={index}
               className="p-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl text-center hover:shadow-lg transition-all duration-300 hover:bg-blue-50 hover:scale-105 transform cursor-default border border-gray-200 hover:border-blue-300"
               data-aos="fade-up"
-              data-aos-delay={`${index * 100}`}
+              data-aos-delay={String(index * 100)}
             >
               <div className="text-5xl font-bold text-blue-600 mb-3">{stat.number}</div>
               <p className="text-gray-700 font-semibold text-sm">{stat.label}</p>

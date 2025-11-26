@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ChevronLeft, ChevronRight, Star } from "lucide-react"
 
 export default function Testimonials() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -9,32 +8,32 @@ export default function Testimonials() {
 
   const testimonials = [
     {
-      name: "Sarah Johnson",
-      company: "Tech Innovations Inc",
-      text: "Working with this team has been transformative. Their expertise and dedication resulted in a 40% increase in our productivity.",
+      name: "Alex Chen",
+      title: "Pro Esports Player",
+      text: "The responsiveness and build quality are unmatched. Every keystroke feels precise. Helped me improve my game significantly.",
       rating: 5,
-      image: "👩‍💼",
+      emoji: "🎮",
     },
     {
-      name: "Michael Chen",
-      company: "Global Solutions Ltd",
-      text: "Outstanding service and support. They truly understand our business needs and deliver solutions that exceed expectations.",
+      name: "Maya Rodriguez",
+      title: "Content Creator",
+      text: "Been using it for 6 months straight. The typing experience is absolutely amazing, and the RGB lighting looks incredible on stream.",
       rating: 5,
-      image: "👨‍💼",
-    },
-    {
-      name: "Emily Rodriguez",
-      company: "Creative Agency Pro",
-      text: "The best investment we made this year. Their team is responsive, professional, and results-oriented.",
-      rating: 5,
-      image: "👩‍🔬",
+      emoji: "🎬",
     },
     {
       name: "James Wilson",
-      company: "Enterprise Systems Co",
-      text: "Exceptional attention to detail and customer support. Highly recommend to any organization looking for reliable solutions.",
+      title: "Software Developer",
+      text: "Excellent for long coding sessions. The mechanical switches reduce fatigue and the keyboard feels solid as a rock.",
       rating: 5,
-      image: "👨‍💻",
+      emoji: "💻",
+    },
+    {
+      name: "Sophie Adams",
+      title: "Author",
+      text: "Finally found a keyboard that matches my writing pace. The tactile feedback is perfect and customer service is outstanding.",
+      rating: 5,
+      emoji: "📝",
     },
   ]
 
@@ -54,20 +53,16 @@ export default function Testimonials() {
   }
 
   return (
-    <section className="py-20 sm:py-32 bg-gray-50">
+    <section className="py-20 sm:py-32 bg-black/50 border-y border-orange-500/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16" data-aos="fade-up">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-balance leading-tight">
-            What Our Clients Say
-          </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto text-balance leading-relaxed">
-            Don't just take our word for it - hear directly from our satisfied clients about their experiences and
-            results.
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4 text-balance leading-tight">What Gamers Say</h2>
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto text-balance leading-relaxed">
+            Join thousands of satisfied customers who've elevated their typing and gaming experience.
           </p>
         </div>
 
         <div className="relative" data-aos="fade-up">
-          {/* Testimonial cards */}
           <div className="overflow-hidden">
             <div
               className="flex transition-transform duration-700 ease-out"
@@ -77,22 +72,24 @@ export default function Testimonials() {
             >
               {testimonials.map((testimonial, index) => (
                 <div key={index} className="w-full flex-shrink-0 px-4">
-                  <div className="bg-white rounded-xl shadow-lg p-8 md:p-12 max-w-2xl mx-auto border border-gray-100 hover:shadow-2xl transition-all duration-300">
+                  <div className="bg-gradient-to-br from-gray-900 to-black rounded-2xl border border-gray-800 p-8 md:p-12 max-w-2xl mx-auto hover:border-orange-500/30 transition-all duration-300">
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="text-5xl">{testimonial.image}</div>
+                      <div className="text-5xl">{testimonial.emoji}</div>
                       <div>
-                        <h3 className="font-bold text-gray-900 text-lg">{testimonial.name}</h3>
-                        <p className="text-sm text-gray-500 font-medium">{testimonial.company}</p>
+                        <h3 className="font-bold text-white text-lg">{testimonial.name}</h3>
+                        <p className="text-sm text-cyan-400 font-medium">{testimonial.title}</p>
                       </div>
                     </div>
 
                     <div className="flex gap-1 mb-6">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                        <span key={i} className="text-yellow-400">
+                          ★
+                        </span>
                       ))}
                     </div>
 
-                    <p className="text-gray-700 text-lg leading-relaxed italic">"{testimonial.text}"</p>
+                    <p className="text-gray-300 text-lg leading-relaxed italic">"{testimonial.text}"</p>
                   </div>
                 </div>
               ))}
@@ -105,10 +102,10 @@ export default function Testimonials() {
               setAutoPlay(false)
               setCurrentSlide((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))
             }}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 bg-white p-3 rounded-full shadow-lg hover:shadow-xl hover:bg-blue-50 transition-all duration-300 z-10 border border-gray-100 hover:border-blue-300"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 bg-orange-500/20 border border-orange-500/50 p-3 rounded-full hover:bg-orange-500/30 hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-300 z-10"
             aria-label="Previous testimonial"
           >
-            <ChevronLeft className="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors" />
+            ◀
           </button>
 
           <button
@@ -116,10 +113,10 @@ export default function Testimonials() {
               setAutoPlay(false)
               setCurrentSlide((prev) => (prev + 1) % testimonials.length)
             }}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 bg-white p-3 rounded-full shadow-lg hover:shadow-xl hover:bg-blue-50 transition-all duration-300 z-10 border border-gray-100 hover:border-blue-300"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 bg-orange-500/20 border border-orange-500/50 p-3 rounded-full hover:bg-orange-500/30 hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-300 z-10"
             aria-label="Next testimonial"
           >
-            <ChevronRight className="w-6 h-6 text-gray-600 hover:text-blue-600 transition-colors" />
+            ▶
           </button>
 
           <div className="flex justify-center gap-3 mt-8">
@@ -128,7 +125,9 @@ export default function Testimonials() {
                 key={index}
                 onClick={() => goToSlide(index)}
                 className={`h-3 rounded-full transition-all duration-300 ${
-                  index === currentSlide ? "bg-blue-600 w-8" : "bg-gray-300 w-3 hover:bg-gray-400"
+                  index === currentSlide
+                    ? "bg-gradient-to-r from-orange-500 to-pink-500 w-8"
+                    : "bg-gray-700 w-3 hover:bg-gray-600"
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
                 aria-current={index === currentSlide}
